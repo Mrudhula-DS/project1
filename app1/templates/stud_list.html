@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Students</title>
+</head>
+<body>
+
+    <h2>View Students</h2>
+
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Department</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.age }}</td>
+            <td>{{ s.dept }}</td>
+        </tr>
+        <td>
+            <a href="{% url 'update_stud' s.id %}">Update</a> |
+            <a href="{% url 'delete_stud' s.id %}">Delete</a>
+        </td>
+        {% empty %}
+        <tr>
+            <td colspan="3">No students added yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/create/">Add New Student</a>
+
+</body>
+</html>
